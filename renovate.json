@@ -2,6 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "minimumReleaseAge": "7 days",
+  "packageRules": [
+    {
+      "description": "Cap docker python image below 3.15 until c3c/ADExplorerSnapshot.py lifts its requires-python <3.15 cap (its pyproject.toml has required <3.15 since 2026-10-28, so a 3.15 base fails pip install .)",
+      "matchPackageNames": ["python"],
+      "matchDatasources": ["docker"],
+      "allowedVersions": "<3.15"
+    }
+  ],
   "regexManagers": [
     {
       "fileMatch": ["^dockerfiles/.*\\.Dockerfile$"],
